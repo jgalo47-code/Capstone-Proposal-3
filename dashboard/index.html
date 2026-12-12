@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADSSU Classroom Cleanliness Dashboard</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2b24;--mute:#66736b;--line:#dfe4de;--g:#2f7d5b;--a:#d99a1f;--r:#c4452f;--b:#2d6a9f}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--card:#1b231f;--ink:#e8eee9;--mute:#9aa8a0;--line:#2c3832;--g:#4fb386;--a:#e5b04a;--r:#e0715d;--b:#5aa0d6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+header{padding:24px 16px 8px;max-width:1100px;margin:auto}h1{font-size:22px;margin:0}header p{color:var(--mute);margin:4px 0 0}
+main{max-width:1100px;margin:auto;padding:8px 16px 40px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.wide{grid-column:1/-1}
+h2{font-size:15px;margin:0 0 10px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi b{display:block;font-size:28px}.kpi span{color:var(--mute);font-size:13px}
+.row{display:grid;grid-template-columns:minmax(120px,40%) 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.track{background:var(--line);border-radius:4px;height:14px;overflow:hidden}.fill{height:100%;border-radius:4px}
+.row em{font-style:normal;text-align:right;color:var(--mute)}
+.tag{padding:1px 8px;border-radius:99px;font-size:11px;color:#fff}.High{background:var(--r)}.Medium{background:var(--a)}.Low{background:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+footer{max-width:1100px;margin:auto;padding:0 16px 30px;color:var(--mute);font-size:12px}
+</style></head><body>
+<header><h1>Classroom Cleanliness Dashboard — ADSSU</h1>
+<p>Decision-support view of student survey responses. Filter by college: <select id="f"></select></p></header>
+<main id="m"></main>
+<footer>Index = mean of all 16 rated items rescaled to 0–100 (100 = best). Sample is small and self-selected; treat results as indicative. See docs/METHODOLOGY.md.</footer>
+<script src="data.js"></script>
+<script>
+const D=window.ADSSU_DATA,$=s=>document.querySelector(s);
+const col=v=>v<40?'var(--r)':v<55?'var(--a)':'var(--g)';
+const bars=(o,max,fmt=v=>v,c=()=>'var(--b)')=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${k}</span><div class="track"><div class="fill" style="width:${v/max*100}%;background:${c(v)}"></div></div><em>${fmt(v)}</em></div>`).join('');
+const sel=$('#f');sel.innerHTML='<option>All colleges</option>'+D.by_college.map(x=>`<option>${x.college}</option>`).join('');
+function render(){
+ const f=sel.value,R=D.responses.filter(r=>f=='All colleges'||r.college==f),n=R.length;
+ const avg=R.reduce((a,r)=>a+r.cleanliness_index,0)/n;
+ const cnt=k=>R.reduce((o,r)=>(o[r[k]]=(o[r[k]]||0)+1,o),{});
+ const bands=cnt('rating_band'),prob=cnt('common_problem');
+ const filtered=f=='All colleges';
+ $('#m').innerHTML=`
+ <section class="card wide"><div class="kpis">
+  <div class="kpi"><b>${n}</b><span>Responses</span></div>
+  <div class="kpi"><b style="color:${col(avg)}">${avg.toFixed(1)}</b><span>Cleanliness index (0–100)</span></div>
+  <div class="kpi"><b>${(bands.Poor||0)+(bands['Needs improvement']||0)}</b><span>Rated Poor / Needs improvement</span></div>
+  <div class="kpi"><b>${filtered?Math.round(D.digital_helpful.Yes/D.n*100)+'%':'—'}</b><span>Say a digital monitor would help</span></div></div></section>
+ <section class="card"><h2>Cleanliness index by college</h2>${bars(Object.fromEntries(D.by_college.map(x=>[x.college+' (n='+x.n+')',x.index])),100,v=>v.toFixed(1),col)}</section>
+ <section class="card"><h2>Respondent rating bands</h2>${bars(bands,n,v=>v,v=>'var(--b)')}<p style="color:var(--mute);font-size:12px">Poor &lt;33 · Needs improvement 33–50 · Fair 50–67 · Good ≥67</p></section>
+ <section class="card"><h2>Most commonly observed problems</h2>${bars(prob,Math.max(...Object.values(prob)),v=>v)}</section>
+ <section class="card"><h2>Preferred dashboard features</h2>${bars(D.preferred_feature,Math.max(...Object.values(D.preferred_feature)))}</section>
+ <section class="card wide"><h2>Priority areas (all respondents, lowest score first)</h2><table><tr><th>Item</th><th>Index</th><th>Mean</th><th>Priority</th></tr>
+ ${D.items.map(i=>`<tr><td>${i.item}</td><td>${i.index}</td><td>${i.mean} / ${i.scale}</td><td><span class="tag ${i.priority}">${i.priority}</span></td></tr>`).join('')}</table></section>
+ <section class="card"><h2>How often is cleaning observed?</h2>${bars(D.cleaning_observed,D.n)}</section>
+ <section class="card"><h2>How often are problems reported?</h2>${bars(D.report_frequency,D.n)}</section>`;
+}
+sel.onchange=render;render();
+</script></body></html>

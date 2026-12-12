@@ -1,0 +1,427 @@
+{
+  "n": 24,
+  "mean_index": 46.6,
+  "median_index": 42.4,
+  "overall_rating_mean": 2.88,
+  "bands": {
+    "Poor": 8,
+    "Fair": 7,
+    "Needs improvement": 7,
+    "Good": 2
+  },
+  "items": [
+    {
+      "item": "Enough trash bins",
+      "scale": 5,
+      "mean": 2.42,
+      "index": 35.4,
+      "group": "Facility & waste management",
+      "priority": "High"
+    },
+    {
+      "item": "Free from pests and insects",
+      "scale": 5,
+      "mean": 2.58,
+      "index": 39.6,
+      "group": "Facility & waste management",
+      "priority": "High"
+    },
+    {
+      "item": "Damaged facilities reported and addressed",
+      "scale": 5,
+      "mean": 2.62,
+      "index": 40.6,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "Garbage collected regularly",
+      "scale": 5,
+      "mean": 2.71,
+      "index": 42.7,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "Students dispose of trash properly",
+      "scale": 5,
+      "mean": 2.75,
+      "index": 43.8,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "Floors and ceilings in good condition",
+      "scale": 5,
+      "mean": 2.75,
+      "index": 43.8,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "No unpleasant odors",
+      "scale": 5,
+      "mean": 2.79,
+      "index": 44.8,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "Trash bins in accessible areas",
+      "scale": 5,
+      "mean": 2.88,
+      "index": 46.9,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "Lights and fans working",
+      "scale": 5,
+      "mean": 2.88,
+      "index": 46.9,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "Trash bins available, not overflowing",
+      "scale": 4,
+      "mean": 2.42,
+      "index": 47.2,
+      "group": "Observed condition",
+      "priority": "Medium"
+    },
+    {
+      "item": "Floors free from dust, dirt, litter",
+      "scale": 4,
+      "mean": 2.5,
+      "index": 50.0,
+      "group": "Observed condition",
+      "priority": "Medium"
+    },
+    {
+      "item": "Board is clean",
+      "scale": 4,
+      "mean": 2.5,
+      "index": 50.0,
+      "group": "Observed condition",
+      "priority": "Medium"
+    },
+    {
+      "item": "Desks and chairs safe and usable",
+      "scale": 5,
+      "mean": 3.04,
+      "index": 51.0,
+      "group": "Facility & waste management",
+      "priority": "Medium"
+    },
+    {
+      "item": "Pleasant, comfortable environment",
+      "scale": 4,
+      "mean": 2.54,
+      "index": 51.4,
+      "group": "Observed condition",
+      "priority": "Medium"
+    },
+    {
+      "item": "Windows, doors, walls clean",
+      "scale": 4,
+      "mean": 2.62,
+      "index": 54.2,
+      "group": "Observed condition",
+      "priority": "Medium"
+    },
+    {
+      "item": "Chairs/tables clean and arranged",
+      "scale": 4,
+      "mean": 2.71,
+      "index": 56.9,
+      "group": "Observed condition",
+      "priority": "Low"
+    }
+  ],
+  "by_college": [
+    {
+      "college": "CTE",
+      "n": 5,
+      "index": 41.6
+    },
+    {
+      "college": "CA",
+      "n": 4,
+      "index": 44.3
+    },
+    {
+      "college": "CBA",
+      "n": 1,
+      "index": 46.9
+    },
+    {
+      "college": "CEIT",
+      "n": 3,
+      "index": 48.3
+    },
+    {
+      "college": "CCIS",
+      "n": 7,
+      "index": 48.8
+    },
+    {
+      "college": "CAS",
+      "n": 4,
+      "index": 49.8
+    }
+  ],
+  "by_year": [
+    {
+      "year_level": "4th Year",
+      "n": 16,
+      "index": 43.7
+    },
+    {
+      "year_level": "2nd Year",
+      "n": 4,
+      "index": 50.5
+    },
+    {
+      "year_level": "3rd Year",
+      "n": 4,
+      "index": 54.0
+    }
+  ],
+  "cleaning_observed": {
+    "Rarely": 10,
+    "Never": 8,
+    "1\u20132 times a week": 4,
+    "3\u20134 times a week": 2
+  },
+  "notice_dirty_when": {
+    "During class hours": 14,
+    "After school activities": 6,
+    "After classes": 3,
+    "Before classes": 1
+  },
+  "common_problem": {
+    "Scattered garbage": 11,
+    "Dusty floors": 5,
+    "Dirty chairs and tables": 3,
+    "Overflowing trash bins": 3,
+    "Unpleasant odors": 1,
+    "Dirty blackboards": 1
+  },
+  "report_frequency": {
+    "Never": 14,
+    "Sometimes": 7,
+    "Rarely": 2,
+    "Often": 1
+  },
+  "digital_helpful": {
+    "Yes": 22,
+    "Maybe": 2
+  },
+  "preferred_feature": {
+    "Identification of classrooms needing cleaning": 13,
+    "Cleaning schedules": 5,
+    "Classroom cleanliness ratings": 4,
+    "Cleanliness monitoring reports": 2
+  },
+  "usage": {
+    "3\u20134 times a week": 10,
+    "1\u20132 times a week": 9,
+    "Every day": 3,
+    "Occasionally": 2
+  },
+  "responses": [
+    {
+      "response_id": 1,
+      "college": "CCIS",
+      "year_level": "3rd Year",
+      "cleanliness_index": 58.9,
+      "rating_band": "Fair",
+      "common_problem": "Dirty chairs and tables"
+    },
+    {
+      "response_id": 2,
+      "college": "CCIS",
+      "year_level": "3rd Year",
+      "cleanliness_index": 59.4,
+      "rating_band": "Fair",
+      "common_problem": "Dusty floors"
+    },
+    {
+      "response_id": 3,
+      "college": "CCIS",
+      "year_level": "2nd Year",
+      "cleanliness_index": 32.8,
+      "rating_band": "Poor",
+      "common_problem": "Dusty floors"
+    },
+    {
+      "response_id": 4,
+      "college": "CTE",
+      "year_level": "4th Year",
+      "cleanliness_index": 31.8,
+      "rating_band": "Poor",
+      "common_problem": "Dusty floors"
+    },
+    {
+      "response_id": 5,
+      "college": "CCIS",
+      "year_level": "4th Year",
+      "cleanliness_index": 64.6,
+      "rating_band": "Fair",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 6,
+      "college": "CAS",
+      "year_level": "4th Year",
+      "cleanliness_index": 38.5,
+      "rating_band": "Needs improvement",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 7,
+      "college": "CBA",
+      "year_level": "2nd Year",
+      "cleanliness_index": 46.9,
+      "rating_band": "Needs improvement",
+      "common_problem": "Dirty chairs and tables"
+    },
+    {
+      "response_id": 8,
+      "college": "CCIS",
+      "year_level": "4th Year",
+      "cleanliness_index": 28.1,
+      "rating_band": "Poor",
+      "common_problem": "Dusty floors"
+    },
+    {
+      "response_id": 9,
+      "college": "CTE",
+      "year_level": "4th Year",
+      "cleanliness_index": 31.8,
+      "rating_band": "Poor",
+      "common_problem": "Dusty floors"
+    },
+    {
+      "response_id": 10,
+      "college": "CCIS",
+      "year_level": "3rd Year",
+      "cleanliness_index": 66.7,
+      "rating_band": "Fair",
+      "common_problem": "Overflowing trash bins"
+    },
+    {
+      "response_id": 11,
+      "college": "CEIT",
+      "year_level": "4th Year",
+      "cleanliness_index": 77.6,
+      "rating_band": "Good",
+      "common_problem": "Unpleasant odors"
+    },
+    {
+      "response_id": 12,
+      "college": "CA",
+      "year_level": "2nd Year",
+      "cleanliness_index": 62.5,
+      "rating_band": "Fair",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 13,
+      "college": "CA",
+      "year_level": "4th Year",
+      "cleanliness_index": 27.6,
+      "rating_band": "Poor",
+      "common_problem": "Dirty chairs and tables"
+    },
+    {
+      "response_id": 14,
+      "college": "CCIS",
+      "year_level": "3rd Year",
+      "cleanliness_index": 31.2,
+      "rating_band": "Poor",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 15,
+      "college": "CAS",
+      "year_level": "4th Year",
+      "cleanliness_index": 44.8,
+      "rating_band": "Needs improvement",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 16,
+      "college": "CTE",
+      "year_level": "4th Year",
+      "cleanliness_index": 27.6,
+      "rating_band": "Poor",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 17,
+      "college": "CEIT",
+      "year_level": "4th Year",
+      "cleanliness_index": 32.8,
+      "rating_band": "Poor",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 18,
+      "college": "CA",
+      "year_level": "4th Year",
+      "cleanliness_index": 46.9,
+      "rating_band": "Needs improvement",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 19,
+      "college": "CA",
+      "year_level": "4th Year",
+      "cleanliness_index": 40.1,
+      "rating_band": "Needs improvement",
+      "common_problem": "Overflowing trash bins"
+    },
+    {
+      "response_id": 20,
+      "college": "CTE",
+      "year_level": "4th Year",
+      "cleanliness_index": 39.6,
+      "rating_band": "Needs improvement",
+      "common_problem": "Overflowing trash bins"
+    },
+    {
+      "response_id": 21,
+      "college": "CEIT",
+      "year_level": "4th Year",
+      "cleanliness_index": 34.4,
+      "rating_band": "Needs improvement",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 22,
+      "college": "CAS",
+      "year_level": "4th Year",
+      "cleanliness_index": 56.2,
+      "rating_band": "Fair",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 23,
+      "college": "CAS",
+      "year_level": "2nd Year",
+      "cleanliness_index": 59.9,
+      "rating_band": "Fair",
+      "common_problem": "Scattered garbage"
+    },
+    {
+      "response_id": 24,
+      "college": "CTE",
+      "year_level": "4th Year",
+      "cleanliness_index": 77.1,
+      "rating_band": "Good",
+      "common_problem": "Dirty blackboards"
+    }
+  ]
+}
